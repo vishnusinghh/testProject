@@ -6,7 +6,7 @@ export const productSchema = z.object({
   price: z.number().positive('Price must be greater than 0'),
   currency: z.enum(['INR', 'USD']),
   sku: z.string().min(1, 'SKU is required'),
-  status: z.enum(['draft', 'published', 'archived']).default('draft'),
+  status: z.enum(['draft', 'published', 'archived']),
 });
 
 export type ProductFormData = z.infer<typeof productSchema>;

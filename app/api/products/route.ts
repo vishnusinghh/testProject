@@ -1,72 +1,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { Product } from '@/lib/types';
-
-let products: Product[] = [
-  {
-    id: '1',
-    name: 'Laptop Pro 15',
-    category: 'Electronics',
-    price: 1299.99,
-    currency: 'USD',
-    sku: 'LAP-PRO-15',
-    status: 'published',
-    version: 1,
-    createdAt: '2025-01-15T10:00:00.000Z',
-    updatedAt: '2025-01-15T10:00:00.000Z',
-  },
-  {
-    id: '2',
-    name: 'Wireless Mouse',
-    category: 'Electronics',
-    price: 29.99,
-    currency: 'USD',
-    sku: 'MOU-WRL-01',
-    status: 'published',
-    version: 1,
-    createdAt: '2025-01-16T09:30:00.000Z',
-    updatedAt: '2025-01-16T09:30:00.000Z',
-  },
-  {
-    id: '3',
-    name: 'Programming Book Bundle',
-    category: 'Books',
-    price: 599.0,
-    currency: 'INR',
-    sku: 'BK-PRG-BND',
-    status: 'draft',
-    version: 1,
-    createdAt: '2025-01-17T14:20:00.000Z',
-    updatedAt: '2025-01-17T14:20:00.000Z',
-  },
-  {
-    id: '4',
-    name: 'Mechanical Keyboard',
-    category: 'Electronics',
-    price: 89.99,
-    currency: 'USD',
-    sku: 'KBD-MCH-01',
-    status: 'published',
-    version: 2,
-    createdAt: '2025-01-10T08:00:00.000Z',
-    updatedAt: '2025-01-18T11:45:00.000Z',
-  },
-  {
-    id: '5',
-    name: 'USB-C Hub',
-    category: 'Electronics',
-    price: 39.99,
-    currency: 'USD',
-    sku: 'HUB-USC-01',
-    status: 'archived',
-    version: 1,
-    createdAt: '2024-12-01T10:00:00.000Z',
-    updatedAt: '2025-01-05T16:30:00.000Z',
-  },
-];
-
-let nextId = 6;
+import { getProducts, createProduct } from '@/lib/data-store';
+import { productSchema } from '@/lib/validation';
+import { requireAuth, canUserEdit } from '@/lib/auth-server';
 
 export async function GET(request: NextRequest) {
+  const auth = requireAuth(request);
+  if (!auth) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
   const { searchParams } = new URL(request.url);
   
   const search = searchParams.get('search')?.toLowerCase();
@@ -76,7 +19,7 @@ export async function GET(request: NextRequest) {
   const pageSize = parseInt(searchParams.get('pageSize') || '10');
   const sort = searchParams.get('sort') || 'createdAt';
 
-  let filtered = [...products];
+  let filtered = getProducts();
 
   if (search) {
     filtered = filtered.filter(
@@ -123,20 +66,27 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
+  const auth = requireAuth(request);
+  if (!auth) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  if (!canUserEdit(auth.role)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+
   try {
-    const data = await request.json();
+    const body = await request.json();
     
-    const newProduct: Product = {
-      ...data,
-      id: String(nextId++),
-      version: 1,
-      status: data.status || 'draft',
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-    };
+    const validationResult = productSchema.safeParse(body);
+    if (!validationResult.success) {
+      return NextResponse.json(
+        { error: 'Validation failed', details: validationResult.error.issues },
+        { status: 400 }
+      );
+    }
 
-    products.push(newProduct);
-
+    const newProduct = createProduct(validationResult.data);
     return NextResponse.json(newProduct, { status: 201 });
   } catch (error) {
     return NextResponse.json(

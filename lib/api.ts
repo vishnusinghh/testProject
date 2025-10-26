@@ -1,6 +1,16 @@
 import { Product, ProductFilters, PaginatedResponse, AuthResponse } from './types';
+import { getAuthToken } from './auth';
 
 const API_BASE = typeof window !== 'undefined' ? '/api' : 'http://localhost:5000/api';
+
+function getAuthHeaders(): HeadersInit {
+  const token = getAuthToken();
+  const headers: HeadersInit = { 'Content-Type': 'application/json' };
+  if (token) {
+    headers['Authorization'] = `Bearer ${token}`;
+  }
+  return headers;
+}
 
 export async function login(username: string, password: string): Promise<AuthResponse> {
   const response = await fetch(`${API_BASE}/auth/login`, {
@@ -26,7 +36,9 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Paginat
   if (filters.pageSize) params.append('pageSize', filters.pageSize.toString());
   if (filters.sort) params.append('sort', filters.sort);
 
-  const response = await fetch(`${API_BASE}/products?${params.toString()}`);
+  const response = await fetch(`${API_BASE}/products?${params.toString()}`, {
+    headers: getAuthHeaders(),
+  });
   
   if (!response.ok) {
     throw new Error('Failed to fetch products');
@@ -36,7 +48,9 @@ export async function getProducts(filters: ProductFilters = {}): Promise<Paginat
 }
 
 export async function getProduct(id: string): Promise<Product> {
-  const response = await fetch(`${API_BASE}/products/${id}`);
+  const response = await fetch(`${API_BASE}/products/${id}`, {
+    headers: getAuthHeaders(),
+  });
   
   if (!response.ok) {
     throw new Error('Failed to fetch product');
@@ -48,7 +62,7 @@ export async function getProduct(id: string): Promise<Product> {
 export async function createProduct(data: Omit<Product, 'id' | 'version' | 'createdAt' | 'updatedAt'>): Promise<Product> {
   const response = await fetch(`${API_BASE}/products`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getAuthHeaders(),
     body: JSON.stringify(data),
   });
 
@@ -62,7 +76,7 @@ export async function createProduct(data: Omit<Product, 'id' | 'version' | 'crea
 export async function updateProduct(id: string, data: Partial<Product>): Promise<Product> {
   const response = await fetch(`${API_BASE}/products/${id}`, {
     method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getAuthHeaders(),
     body: JSON.stringify(data),
   });
 
@@ -76,7 +90,7 @@ export async function updateProduct(id: string, data: Partial<Product>): Promise
 export async function changeProductStatus(id: string, status: string): Promise<Product> {
   const response = await fetch(`${API_BASE}/products/${id}/status`, {
     method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
+    headers: getAuthHeaders(),
     body: JSON.stringify({ status }),
   });
 
@@ -85,4 +99,15 @@ export async function changeProductStatus(id: string, status: string): Promise<P
   }
 
   return response.json();
+}
+
+export async function deleteProduct(id: string): Promise<void> {
+  const response = await fetch(`${API_BASE}/products/${id}`, {
+    method: 'DELETE',
+    headers: getAuthHeaders(),
+  });
+
+  if (!response.ok) {
+    throw new Error('Failed to delete product');
+  }
 }

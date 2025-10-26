@@ -1,74 +1,26 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { Product } from '@/lib/types';
+import { getProductById, updateProduct } from '@/lib/data-store';
+import { z } from 'zod';
+import { requireAuth, canUserEdit, canUserDelete } from '@/lib/auth-server';
 
-let products: Product[] = [
-  {
-    id: '1',
-    name: 'Laptop Pro 15',
-    category: 'Electronics',
-    price: 1299.99,
-    currency: 'USD',
-    sku: 'LAP-PRO-15',
-    status: 'published',
-    version: 1,
-    createdAt: '2025-01-15T10:00:00.000Z',
-    updatedAt: '2025-01-15T10:00:00.000Z',
-  },
-  {
-    id: '2',
-    name: 'Wireless Mouse',
-    category: 'Electronics',
-    price: 29.99,
-    currency: 'USD',
-    sku: 'MOU-WRL-01',
-    status: 'published',
-    version: 1,
-    createdAt: '2025-01-16T09:30:00.000Z',
-    updatedAt: '2025-01-16T09:30:00.000Z',
-  },
-  {
-    id: '3',
-    name: 'Programming Book Bundle',
-    category: 'Books',
-    price: 599.0,
-    currency: 'INR',
-    sku: 'BK-PRG-BND',
-    status: 'draft',
-    version: 1,
-    createdAt: '2025-01-17T14:20:00.000Z',
-    updatedAt: '2025-01-17T14:20:00.000Z',
-  },
-  {
-    id: '4',
-    name: 'Mechanical Keyboard',
-    category: 'Electronics',
-    price: 89.99,
-    currency: 'USD',
-    sku: 'KBD-MCH-01',
-    status: 'published',
-    version: 2,
-    createdAt: '2025-01-10T08:00:00.000Z',
-    updatedAt: '2025-01-18T11:45:00.000Z',
-  },
-  {
-    id: '5',
-    name: 'USB-C Hub',
-    category: 'Electronics',
-    price: 39.99,
-    currency: 'USD',
-    sku: 'HUB-USC-01',
-    status: 'archived',
-    version: 1,
-    createdAt: '2024-12-01T10:00:00.000Z',
-    updatedAt: '2025-01-05T16:30:00.000Z',
-  },
-];
+const updateProductSchema = z.object({
+  name: z.string().min(1, 'Name is required'),
+  category: z.string().min(1, 'Category is required'),
+  price: z.number().positive('Price must be greater than 0'),
+  currency: z.enum(['INR', 'USD']),
+  sku: z.string().min(1, 'SKU is required'),
+});
 
 export async function GET(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  const product = products.find((p) => p.id === params.id);
+  const auth = requireAuth(request);
+  if (!auth) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  const product = getProductById(params.id);
 
   if (!product) {
     return NextResponse.json(
@@ -84,28 +36,34 @@ export async function PUT(
   request: NextRequest,
   { params }: { params: { id: string } }
 ) {
-  try {
-    const data = await request.json();
-    const index = products.findIndex((p) => p.id === params.id);
+  const auth = requireAuth(request);
+  if (!auth) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
 
-    if (index === -1) {
+  if (!canUserEdit(auth.role)) {
+    return NextResponse.json({ error: 'Forbidden' }, { status: 403 });
+  }
+
+  try {
+    const body = await request.json();
+    
+    const validationResult = updateProductSchema.safeParse(body);
+    if (!validationResult.success) {
+      return NextResponse.json(
+        { error: 'Validation failed', details: validationResult.error.issues },
+        { status: 400 }
+      );
+    }
+
+    const updatedProduct = updateProduct(params.id, validationResult.data);
+
+    if (!updatedProduct) {
       return NextResponse.json(
         { error: 'Product not found' },
         { status: 404 }
       );
     }
-
-    const currentProduct = products[index];
-    const updatedProduct: Product = {
-      ...currentProduct,
-      ...data,
-      id: currentProduct.id,
-      version: currentProduct.version + 1,
-      createdAt: currentProduct.createdAt,
-      updatedAt: new Date().toISOString(),
-    };
-
-    products[index] = updatedProduct;
 
     return NextResponse.json(updatedProduct);
   } catch (error) {
@@ -114,4 +72,25 @@ export async function PUT(
       { status: 500 }
     );
   }
+}
+
+export async function DELETE(
+  request: NextRequest,
+  { params }: { params: { id: string } }
+) {
+  const auth = requireAuth(request);
+  if (!auth) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  if (!canUserDelete(auth.role)) {
+    return NextResponse.json({ error: 'Forbidden - Admin only' }, { status: 403 });
+  }
+
+  const product = getProductById(params.id);
+  if (!product) {
+    return NextResponse.json({ error: 'Product not found' }, { status: 404 });
+  }
+
+  return NextResponse.json({ message: 'Delete functionality not implemented in demo' }, { status: 501 });
 }
