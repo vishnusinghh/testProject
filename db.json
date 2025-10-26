@@ -1,0 +1,84 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "name": "Laptop Pro 15",
+      "category": "Electronics",
+      "price": 1299.99,
+      "currency": "USD",
+      "sku": "LAP-PRO-15",
+      "status": "published",
+      "version": 1,
+      "createdAt": "2025-01-15T10:00:00.000Z",
+      "updatedAt": "2025-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "name": "Wireless Mouse",
+      "category": "Electronics",
+      "price": 29.99,
+      "currency": "USD",
+      "sku": "MOU-WRL-01",
+      "status": "published",
+      "version": 1,
+      "createdAt": "2025-01-16T09:30:00.000Z",
+      "updatedAt": "2025-01-16T09:30:00.000Z"
+    },
+    {
+      "id": "3",
+      "name": "Programming Book Bundle",
+      "category": "Books",
+      "price": 599.00,
+      "currency": "INR",
+      "sku": "BK-PRG-BND",
+      "status": "draft",
+      "version": 1,
+      "createdAt": "2025-01-17T14:20:00.000Z",
+      "updatedAt": "2025-01-17T14:20:00.000Z"
+    },
+    {
+      "id": "4",
+      "name": "Mechanical Keyboard",
+      "category": "Electronics",
+      "price": 89.99,
+      "currency": "USD",
+      "sku": "KBD-MCH-01",
+      "status": "published",
+      "version": 2,
+      "createdAt": "2025-01-10T08:00:00.000Z",
+      "updatedAt": "2025-01-18T11:45:00.000Z"
+    },
+    {
+      "id": "5",
+      "name": "USB-C Hub",
+      "category": "Electronics",
+      "price": 39.99,
+      "currency": "USD",
+      "sku": "HUB-USC-01",
+      "status": "archived",
+      "version": 1,
+      "createdAt": "2024-12-01T10:00:00.000Z",
+      "updatedAt": "2025-01-05T16:30:00.000Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "1",
+      "username": "admin",
+      "password": "admin123",
+      "role": "admin"
+    },
+    {
+      "id": "2",
+      "username": "editor",
+      "password": "editor123",
+      "role": "editor"
+    },
+    {
+      "id": "3",
+      "username": "viewer",
+      "password": "viewer123",
+      "role": "viewer"
+    }
+  ]
+}
