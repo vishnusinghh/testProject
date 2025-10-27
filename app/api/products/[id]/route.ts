@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getProductById, updateProduct } from '@/lib/data-store';
+import { getProductById, updateProduct, deleteProduct } from '@/lib/data-store';
 import { z } from 'zod';
 import { requireAuth, canUserEdit, canUserDelete } from '@/lib/auth-server';
 
@@ -92,5 +92,10 @@ export async function DELETE(
     return NextResponse.json({ error: 'Product not found' }, { status: 404 });
   }
 
-  return NextResponse.json({ message: 'Delete functionality not implemented in demo' }, { status: 501 });
+  const deleted = deleteProduct(params.id);
+  if (!deleted) {
+    return NextResponse.json({ error: 'Failed to delete product' }, { status: 500 });
+  }
+
+  return NextResponse.json({ message: 'Product deleted' });
 }

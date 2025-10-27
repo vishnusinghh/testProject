@@ -7,7 +7,7 @@ import ProductFilters from '@/components/ProductFilters';
 import ProductTable from '@/components/ProductTable';
 import Pagination from '@/components/Pagination';
 import { Product, ProductStatus } from '@/lib/types';
-import { getProducts, changeProductStatus } from '@/lib/api';
+import { getProducts, changeProductStatus, deleteProduct } from '@/lib/api';
 import { isAuthenticated, getUserRole, canEdit } from '@/lib/auth';
 
 export default function ProductsPage() {
@@ -75,6 +75,16 @@ export default function ProductsPage() {
     router.push('/products/new');
   };
 
+  const handleDelete = async (id: string) => {
+    try {
+      await deleteProduct(id);
+      await loadProducts();
+    } catch (error) {
+      console.error('Failed to delete product:', error);
+      alert('Failed to delete product');
+    }
+  };
+
   const userRole = getUserRole();
   const canUserEdit = canEdit(userRole);
 
@@ -83,7 +93,7 @@ export default function ProductsPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+  <div className="min-h-screen bg-gray-50 dark:bg-gray-900 dark:text-gray-100">
       <Navbar />
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
@@ -134,6 +144,7 @@ export default function ProductsPage() {
               onEdit={handleEdit}
               onView={handleView}
               onStatusChange={handleStatusChange}
+              onDelete={handleDelete}
             />
             <Pagination
               currentPage={currentPage}

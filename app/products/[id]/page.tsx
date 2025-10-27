@@ -8,9 +8,9 @@ import { getProduct, changeProductStatus } from '@/lib/api';
 import { isAuthenticated, getUserRole, canEdit, canChangeStatus } from '@/lib/auth';
 
 const statusColors = {
-  draft: 'bg-yellow-100 text-yellow-800',
-  published: 'bg-green-100 text-green-800',
-  archived: 'bg-gray-100 text-gray-800',
+  draft: 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200',
+  published: 'bg-green-100 text-green-800 dark:bg-green-900 dark:text-green-200',
+  archived: 'bg-gray-100 text-gray-800 dark:bg-gray-800 dark:text-gray-200',
 };
 
 export default function ProductDetailPage() {
@@ -72,11 +72,11 @@ export default function ProductDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-gray-50">
+      <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
         <Navbar />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="bg-white rounded-lg shadow p-8 text-center">
-            <div className="text-gray-600">Loading product...</div>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-8 text-center">
+            <div className="text-gray-600 dark:text-gray-300">Loading product...</div>
           </div>
         </div>
       </div>
@@ -88,22 +88,20 @@ export default function ProductDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gray-50 dark:bg-gray-900">
       <Navbar />
-      
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="mb-6">
           <button
             onClick={handleBack}
-            className="text-blue-600 hover:text-blue-800 font-medium"
+            className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 font-medium"
           >
             ← Back to Products
           </button>
         </div>
-
-        <div className="bg-white rounded-lg shadow overflow-hidden">
-          <div className="px-6 py-4 border-b border-gray-200 flex justify-between items-center">
-            <h2 className="text-2xl font-bold text-gray-900">Product Details</h2>
+        <div className="bg-white dark:bg-gray-800 rounded-lg shadow overflow-hidden">
+          <div className="px-6 py-4 border-b border-gray-200 dark:border-gray-700 flex justify-between items-center">
+            <h2 className="text-2xl font-bold text-gray-900 dark:text-gray-100">Product Details</h2>
             <div className="flex space-x-2">
               {canUserEdit && product.status !== 'archived' && (
                 <button
@@ -135,53 +133,45 @@ export default function ProductDetailPage() {
               )}
             </div>
           </div>
-
           <div className="px-6 py-6">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Product Name</label>
-                <p className="text-lg font-semibold text-gray-900">{product.name}</p>
+                <label className="block text-sm font-medium text-gray-500 dark:text-gray-300 mb-1">Product Name</label>
+                <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">{product.name}</p>
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Category</label>
-                <p className="text-lg text-gray-900">{product.category}</p>
+                <label className="block text-sm font-medium text-gray-500 dark:text-gray-300 mb-1">Category</label>
+                <p className="text-lg text-gray-900 dark:text-gray-100">{product.category}</p>
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Price</label>
-                <p className="text-lg font-semibold text-gray-900">
+                <label className="block text-sm font-medium text-gray-500 dark:text-gray-300 mb-1">Price</label>
+                <p className="text-lg font-semibold text-gray-900 dark:text-gray-100">
                   {product.currency} {product.price.toFixed(2)}
                 </p>
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">SKU</label>
-                <p className="text-lg text-gray-900 font-mono">{product.sku}</p>
+                <label className="block text-sm font-medium text-gray-500 dark:text-gray-300 mb-1">SKU</label>
+                <p className="text-lg text-gray-900 dark:text-gray-100 font-mono">{product.sku}</p>
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Status</label>
+                <label className="block text-sm font-medium text-gray-500 dark:text-gray-300 mb-1">Status</label>
                 <span className={`inline-block px-3 py-1 text-sm font-semibold rounded-full ${statusColors[product.status]}`}>
                   {product.status}
                 </span>
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Version</label>
-                <p className="text-lg text-gray-900">v{product.version}</p>
+                <label className="block text-sm font-medium text-gray-500 dark:text-gray-300 mb-1">Version</label>
+                <p className="text-lg text-gray-900 dark:text-gray-100">v{product.version}</p>
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Created At</label>
-                <p className="text-lg text-gray-900">
+                <label className="block text-sm font-medium text-gray-500 dark:text-gray-300 mb-1">Created At</label>
+                <p className="text-lg text-gray-900 dark:text-gray-100">
                   {new Date(product.createdAt).toLocaleString()}
                 </p>
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Last Updated</label>
-                <p className="text-lg text-gray-900">
+                <label className="block text-sm font-medium text-gray-500 dark:text-gray-300 mb-1">Last Updated</label>
+                <p className="text-lg text-gray-900 dark:text-gray-100">
                   {new Date(product.updatedAt).toLocaleString()}
                 </p>
               </div>

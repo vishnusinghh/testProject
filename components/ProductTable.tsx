@@ -1,7 +1,7 @@
 'use client';
 
 import { Product, ProductStatus, UserRole } from '@/lib/types';
-import { canEdit, canChangeStatus } from '@/lib/auth';
+import { canEdit, canChangeStatus, isAdmin } from '@/lib/auth';
 
 interface ProductTableProps {
   products: Product[];
@@ -9,6 +9,7 @@ interface ProductTableProps {
   onEdit: (id: string) => void;
   onView: (id: string) => void;
   onStatusChange: (id: string, status: ProductStatus) => void;
+  onDelete: (id: string) => void;
 }
 
 const statusColors = {
@@ -23,9 +24,11 @@ export default function ProductTable({
   onEdit,
   onView,
   onStatusChange,
+  onDelete,
 }: ProductTableProps) {
   const canUserEdit = canEdit(userRole);
   const canUserChangeStatus = canChangeStatus(userRole);
+  const canUserDelete = isAdmin(userRole);
 
   if (products.length === 0) {
     return (
@@ -36,10 +39,10 @@ export default function ProductTable({
   }
 
   return (
-    <div className="bg-white rounded-lg shadow overflow-hidden">
+    <div className="bg-white dark:bg-gray-900 rounded-lg shadow overflow-hidden">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
+        <table className="min-w-full divide-y divide-gray-200 dark:divide-gray-700">
+          <thead className="bg-gray-50 dark:bg-gray-800">
             <tr>
               <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                 Product
@@ -64,30 +67,30 @@ export default function ProductTable({
               </th>
             </tr>
           </thead>
-          <tbody className="bg-white divide-y divide-gray-200">
+          <tbody className="bg-white dark:bg-gray-900 divide-y divide-gray-200 dark:divide-gray-700">
             {products.map((product) => (
-              <tr key={product.id} className="hover:bg-gray-50">
+              <tr key={product.id} className="hover:bg-gray-50 dark:hover:bg-gray-800">
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="text-sm font-medium text-gray-900">{product.name}</div>
+                  <div className="text-sm font-medium text-gray-900 dark:text-gray-100">{product.name}</div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="text-sm text-gray-500">{product.category}</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-300">{product.category}</div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="text-sm text-gray-900">
+                  <div className="text-sm text-gray-900 dark:text-gray-100">
                     {product.currency} {product.price.toFixed(2)}
                   </div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="text-sm text-gray-500">{product.sku}</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-300">{product.sku}</div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${statusColors[product.status]}`}>
+                  <span className={`px-2 py-1 inline-flex text-xs leading-5 font-semibold rounded-full ${statusColors[product.status]} dark:bg-gray-800 dark:text-gray-200`}>
                     {product.status}
                   </span>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="text-sm text-gray-500">v{product.version}</div>
+                  <div className="text-sm text-gray-500 dark:text-gray-300">v{product.version}</div>
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium space-x-2">
                   <button
@@ -123,6 +126,17 @@ export default function ProductTable({
                         </button>
                       )}
                     </>
+                  )}
+                  {canUserDelete && (
+                    <button
+                      onClick={() => {
+                        if (!confirm('Are you sure you want to delete this product?')) return;
+                        onDelete(product.id);
+                      }}
+                      className="text-red-600 hover:text-red-900"
+                    >
+                      Delete
+                    </button>
                   )}
                 </td>
               </tr>

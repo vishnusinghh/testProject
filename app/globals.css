@@ -1,3 +1,6 @@
+/* stylelint-disable at-rule-no-unknown */
+/* Allow Tailwind's @tailwind directives without stylelint errors */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* stylelint-enable at-rule-no-unknown */

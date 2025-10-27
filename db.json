@@ -1,53 +1,55 @@
 {
   "products": [
-    {
-      "id": "1",
-      "name": "Laptop Pro 15",
-      "category": "Electronics",
-      "price": 1299.99,
-      "currency": "USD",
-      "sku": "LAP-PRO-15",
-      "status": "published",
-      "version": 1,
-      "createdAt": "2025-01-15T10:00:00.000Z",
-      "updatedAt": "2025-01-15T10:00:00.000Z"
-    },
-    {
-      "id": "2",
-      "name": "Wireless Mouse",
-      "category": "Electronics",
-      "price": 29.99,
-      "currency": "USD",
-      "sku": "MOU-WRL-01",
-      "status": "published",
-      "version": 1,
-      "createdAt": "2025-01-16T09:30:00.000Z",
-      "updatedAt": "2025-01-16T09:30:00.000Z"
-    },
-    {
-      "id": "3",
-      "name": "Programming Book Bundle",
-      "category": "Books",
-      "price": 599.00,
-      "currency": "INR",
-      "sku": "BK-PRG-BND",
-      "status": "draft",
-      "version": 1,
-      "createdAt": "2025-01-17T14:20:00.000Z",
-      "updatedAt": "2025-01-17T14:20:00.000Z"
-    },
-    {
-      "id": "4",
-      "name": "Mechanical Keyboard",
-      "category": "Electronics",
-      "price": 89.99,
-      "currency": "USD",
-      "sku": "KBD-MCH-01",
-      "status": "published",
-      "version": 2,
-      "createdAt": "2025-01-10T08:00:00.000Z",
-      "updatedAt": "2025-01-18T11:45:00.000Z"
-    },
+    
+  {
+    "id": "1",
+    "name": "Laptop Pro 15",
+    "category": "Electronics",
+    "price": 1299.99,
+    "currency": "USD",
+    "sku": "LAP-PRO-15",
+    "status": "published",
+    "version": 1,
+    "createdAt": "2025-01-15T10:00:00.000Z",
+    "updatedAt": "2025-01-15T10:00:00.000Z"
+  },
+  },
+  {
+    "id": "2",
+    "name": "Wireless Mouse",
+    "category": "Electronics",
+    "price": 29.99,
+    "currency": "USD",
+    "sku": "MOU-WRL-01",
+    "status": "published",
+    "version": 1,
+    "createdAt": "2025-01-16T09:30:00.000Z",
+    "updatedAt": "2025-01-16T09:30:00.000Z"
+  },
+  {
+    "id": "3",
+    "name": "Programming Book Bundle",
+    "category": "Books",
+    "price": 599.0,
+    "currency": "INR",
+    "sku": "BK-PRG-BND",
+    "status": "draft",
+    "version": 1,
+    "createdAt": "2025-01-17T14:20:00.000Z",
+    "updatedAt": "2025-01-17T14:20:00.000Z"
+  },
+  {
+    "id": "4",
+    "name": "Mechanical Keyboard",
+    "category": "Electronics",
+    "price": 89.99,
+    "currency": "USD",
+    "sku": "KBD-MCH-01",
+    "status": "published",
+    "version": 2,
+    "createdAt": "2025-01-10T08:00:00.000Z",
+    "updatedAt": "2025-01-18T11:45:00.000Z"
+  },
     {
       "id": "5",
       "name": "USB-C Hub",
@@ -59,6 +61,66 @@
       "version": 1,
       "createdAt": "2024-12-01T10:00:00.000Z",
       "updatedAt": "2025-01-05T16:30:00.000Z"
+    },
+    {
+      "id": "6",
+      "name": "Wireless Mouse",
+      "category": "Electronics",
+      "price": 899,
+      "currency": "INR",
+      "sku": "WM-001",
+      "status": "draft",
+      "version": 1,
+      "createdAt": "2025-10-27T00:00:00.000Z",
+      "updatedAt": "2025-10-27T00:00:00.000Z"
+    },
+    {
+      "id": "7",
+      "name": "USB-C Charger",
+      "category": "Electronics",
+      "price": 1499,
+      "currency": "INR",
+      "sku": "UC-022",
+      "status": "published",
+      "version": 2,
+      "createdAt": "2025-10-27T00:00:00.000Z",
+      "updatedAt": "2025-10-27T00:00:00.000Z"
+    },
+    {
+      "id": "8",
+      "name": "Notebook A5",
+      "category": "Stationery",
+      "price": 120,
+      "currency": "INR",
+      "sku": "NB-109",
+      "status": "published",
+      "version": 1,
+      "createdAt": "2025-10-27T00:00:00.000Z",
+      "updatedAt": "2025-10-27T00:00:00.000Z"
+    },
+    {
+      "id": "9",
+      "name": "Fiction Book",
+      "category": "Books",
+      "price": 399,
+      "currency": "INR",
+      "sku": "BK-501",
+      "status": "draft",
+      "version": 1,
+      "createdAt": "2025-10-27T00:00:00.000Z",
+      "updatedAt": "2025-10-27T00:00:00.000Z"
+    },
+    {
+      "id": "10",
+      "name": "Water Bottle",
+      "category": "Sports",
+      "price": 249,
+      "currency": "INR",
+      "sku": "WB-210",
+      "status": "archived",
+      "version": 3,
+      "createdAt": "2025-10-27T00:00:00.000Z",
+      "updatedAt": "2025-10-27T00:00:00.000Z"
     }
   ],
   "users": [
